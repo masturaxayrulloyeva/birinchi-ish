@@ -1,5 +1,15 @@
 import { createApp } from 'vue'
-import App from './App.vue' // To'g'ridan-to'g'ri shu papkadan oladi
+import App from './App.vue'
+import router from './router'
 import './style.css'
 
-createApp(App).mount('#app')
+// ApexCharts ni import qilamiz
+import VueApexCharts from 'vue3-apexcharts'
+
+const app = createApp(App)
+
+app.use(router)
+// Loyihaga global miqyosda qo'shamiz
+app.use(VueApexCharts)
+
+app.mount('#app')

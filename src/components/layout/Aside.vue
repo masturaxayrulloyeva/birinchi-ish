@@ -2,9 +2,7 @@
   <aside class="w-64 h-screen bg-white border-r border-gray-100 p-6 flex flex-col gap-6 select-none">
     
     <div class="flex items-center gap-3 px-2 py-1">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white font-bold text-lg shadow-sm">
-        F
-      </div>
+      <img src="/logo.svg" alt="Flower Logo" class="w-9 h-9 rounded-full object-cover aspect-square flex-shrink-0" />
       <span class="text-xl font-bold tracking-wider text-gray-800">FLOWER</span>
     </div>
 
@@ -26,18 +24,15 @@
         </span>
 
         <nav class="flex flex-col gap-1">
-          <button 
+          <router-link 
             v-for="item in menuItems" 
             :key="item.name"
-            :class="[
-              'w-full flex items-center justify-between px-3 py-3 rounded-xl text-sm font-medium transition-all duration-200 group focus:outline-none',
-              item.isActive 
-                ? 'bg-emerald-50 text-emerald-600 font-semibold' 
-                : 'text-gray-500 hover:bg-gray-50 hover:text-gray-800'
-            ]"
+            :to="item.path"
+            class="w-full flex items-center justify-between px-3 py-3 rounded-xl text-sm font-medium transition-all duration-200 group focus:outline-none text-gray-500 hover:bg-gray-50 hover:text-gray-800"
+            exact-active-class="bg-emerald-50 text-emerald-600 font-semibold"
           >
             <div class="flex items-center gap-3">
-              <span class="text-base filter grayscale group-hover:grayscale-0 transition-all" :class="{ 'grayscale-0': item.isActive }">
+              <span class="text-base filter grayscale group-hover:grayscale-0 transition-all">
                 {{ item.icon }}
               </span>
               <span>{{ item.name }}</span>
@@ -49,7 +44,7 @@
             >
               {{ item.badge }}
             </span>
-          </button>
+          </router-link>
         </nav>
       </div>
     </div>
@@ -60,24 +55,23 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-// Menyuning har bir elementi uchun qat'iy ma'lumot turi (Interface)
+// Biz endi 'path' ya'ni sahifa manzilini ham qo'shdik
 interface MenuItem {
   name: string;
   icon: string;
-  isActive: boolean;
-  badge?: number; // Ixtiyoriy qizil raqamlar uchun
+  path: string; // Sahifa yo'li
+  badge?: number;
 }
 
-// Figma dizaynidagi menyular ro'yxati
 const menuItems = ref<MenuItem[]>([
-  { name: 'Dashboard', icon: '📊', isActive: false },
-  { name: 'E-Commerce', icon: '🛒', isActive: false },
-  { name: 'Calendar', icon: '📅', isActive: false },
-  { name: 'Mail', icon: '✉️', isActive: false, badge: 8 },
-  { name: 'Task', icon: '📝', isActive: true }, // Dizaynda yashil rangda aktiv turibdi
-  { name: 'Projects', icon: '📂', isActive: false },
-  { name: 'File Manager', icon: '🗂️', isActive: false },
-  { name: 'Notes', icon: '📓', isActive: false },
-  { name: 'Contacts', icon: '📇', isActive: false },
+  { name: 'Dashboard', icon: '📊', path: '/' }, // Bosh sahifa
+  { name: 'E-Commerce', icon: '🛒', path: '/ecommerce' },
+  { name: 'Calendar', icon: '📅', path: '/calendar' },
+  { name: 'Mail', icon: '✉️', path: '/mail', badge: 8 },
+  { name: 'Task', icon: '📝', path: '/task' }, // Task sahifasi
+  { name: 'Projects', icon: '📂', path: '/projects' },
+  { name: 'File Manager', icon: '🗂️', path: '/files' },
+  { name: 'Notes', icon: '📓', path: '/notes' },
+  { name: 'Contacts', icon: '📇', path: '/contacts' },
 ]);
 </script>
