@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import DashboardHome from '../components/DashboardHome.vue'
-import TaskBoard from '../components/TaskBoard.vue' // <--- Yangi faylni olib keldik
+import TaskBoard from '../components/TaskBoard.vue'
 
 const routes = [
   {
@@ -11,7 +11,15 @@ const routes = [
   {
     path: '/task',
     name: 'task',
-    component: TaskBoard // <--- Uni shu yerga ulaymiz
+    component: TaskBoard
+  },
+  {
+    path: '/projects',
+    redirect: '/task'
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/'
   }
 ]
 

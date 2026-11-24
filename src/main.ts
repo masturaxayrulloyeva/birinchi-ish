@@ -3,6 +3,9 @@ import App from './App.vue'
 import router from './router'
 import './style.css'
 
+// Toastify CSS
+import 'vue3-toastify/dist/index.css'
+
 // ApexCharts ni import qilamiz
 import VueApexCharts from 'vue3-apexcharts'
 
